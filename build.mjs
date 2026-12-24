@@ -14,11 +14,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const mail = (app, subject) =>
   `mailto:${app.email.replace('+', '%2B')}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">`;
-if (!config.draft && !/^\d{4}-\d{2}-\d{2}$/.test(config.policyDate)) throw new Error('正式版要先在 src/config.mjs 填好 policyDate');
+for (const a of config.apps) {
+  if (!config.draft && !/^\d{4}-\d{2}-\d{2}$/.test(a.policyDate)) throw new Error(`正式版要先填好 ${a.id} 的 policyDate`);
+}
 const robots = config.draft ? '<meta name="robots" content="noindex">' : '';
 
 // ---- 共用外框 ----
-function page({ locale, path, title, description, theme = 'studio', body }) {
+function page({ locale, path, title, description, theme = 'studio', app, body }) {
   const t = content[locale.dir];
   const url = (dir, p = path) => `/${dir}/${p}`;
   const link = (p, label) => `<a href="${url(locale.dir, p)}"${p === path ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
@@ -47,8 +49,8 @@ ${config.locales.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${c
 <a class="skip" href="#main">${esc(t.ui.skip)}</a>
 ${config.draft ? `<p class="draft">${esc(t.ui.draft)}</p>` : ''}
 <header class="top wrap">
-<a class="wordmark" href="/${locale.dir}/">${config.studio}</a>
-<nav aria-label="Apps">${config.apps.map((a) => link(`${a.id}/`, t.apps[a.id].name)).join('')}</nav>
+${path ? `<a class="wordmark" href="/${locale.dir}/">${config.studio}</a>` : ''}
+<nav><a href="/${locale.dir}/#works">${esc(t.home.worksTitle)}</a></nav>
 <details class="lang">
 <summary><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.4 2.3 3.3 4.8 3.3 7.5s-.9 5.2-3.3 7.5C7.6 15.2 6.7 12.7 6.7 10S7.6 4.8 10 2.5"/></svg><span class="vh">${esc(t.ui.language)}: </span>${esc(locale.name)}</summary>
 <ul>${config.locales.map((l) => `<li><a href="${url(l.dir)}" lang="${l.tag}" hreflang="${l.tag}" data-lang="${l.dir}"${l === locale ? ' aria-current="true"' : ''}>${esc(l.name)}</a></li>`).join('')}</ul>
@@ -58,21 +60,17 @@ ${config.draft ? `<p class="draft">${esc(t.ui.draft)}</p>` : ''}
 ${body}
 </main>
 <footer class="wrap">
-<div>${config.apps.map((a) => `<section><h2>${esc(t.apps[a.id].name)}</h2><ul><li>${link(`${a.id}/privacy/`, t.ui.privacy)}</li><li>${link(`${a.id}/support/`, t.ui.support)}</li></ul></section>`).join('')}
-<section><h2>${config.studio}</h2><ul><li>${link('', t.ui.home)}</li><li>${link('website-privacy/', t.ui.sitePrivacy)}</li></ul></section></div>
+<div>${app ? `<section><h2>${esc(app[locale.dir].page.name)}</h2><ul><li>${link(`${app.id}/`, t.ui.about)}</li><li>${link(`${app.id}/privacy/`, t.ui.privacy)}</li><li>${link(`${app.id}/support/`, t.ui.support)}</li></ul></section>` : ''}
+<section><h2>${config.studio}</h2><ul><li>${link('', t.ui.home)}</li><li><a href="/${locale.dir}/#works">${esc(t.home.worksTitle)}</a></li><li>${link('website-privacy/', t.ui.sitePrivacy)}</li></ul></section></div>
 </footer>
 </body>
 </html>
 `;
 }
 
-const logo = (app, t, tag = 'h1') => {
-  // 中文品牌名用手寫字標；其他語言用文字。
-  const zh = /^浮/.test(t.apps[app.id].name);
-  return zh
-    ? `<${tag} class="logo"><img src="/assets/img/logo-${app.id}.svg" alt="${t.apps[app.id].name}"><span>${app.name}</span></${tag}>`
-    : `<${tag} class="logo"><span class="latin">${app.name}</span></${tag}>`;
-};
+const logo = (app, locale) => app.logoIn?.includes(locale.dir)
+  ? `<h1 class="logo"><img src="/assets/img/logo-${app.id}.svg" alt="${esc(app[locale.dir].page.name)}"><span>${app.name}</span></h1>`
+  : `<h1 class="logo"><span class="latin">${esc(app[locale.dir].page.name)}</span></h1>`;
 const icon = (app) => `/assets/img/icon-${app.id}.png`;
 const status = (app, t) => app.appStore
   ? `<a class="store" href="${esc(app.appStore)}">${esc(t.ui.appStore)}</a>`
@@ -82,20 +80,11 @@ const status = (app, t) => app.appStore
 function home(locale) {
   const t = content[locale.dir];
   const body = `<section class="hero wrap">
-<h1>${esc(t.home.h1)}</h1>
-<p class="lead">${esc(t.home.lead)}</p>
+<h1>${config.studio}</h1>
+<div class="intro"><p class="statement">${esc(t.home.statement)}</p><p class="why">${esc(t.home.why)}</p></div>
 </section>
-<div class="horizon" aria-hidden="true">${config.apps.map((a) => `<div><img src="${icon(a)}" alt="" width="256" height="256"><img src="${icon(a)}" alt="" width="256" height="256"></div>`).join('')}</div>
-<div class="wrap panels">
-${config.apps.map((a) => { const x = t.apps[a.id]; return `<section class="panel" data-theme="${a.id}">
-<div>${logo(a, t, 'h2')}
-<p class="tagline">${esc(x.tagline)}</p>
-<p>${esc(x.summary)}</p>
-<p class="row"><a class="button" href="/${locale.dir}/${a.id}/">${esc(t.ui.more(x.name))}</a>${status(a, t)}</p></div>
-<div class="peek"><img src="/assets/img/${x.shots[0][0]}.webp" alt="${esc(x.shots[0][1])}" width="598" height="1300" loading="lazy"></div>
-</section>`; }).join('\n')}
-</div>
-<section class="wrap beliefs"><h2>${esc(t.home.beliefsTitle)}</h2><dl>${t.home.beliefs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`;
+<section class="wrap split beliefs"><h2>${esc(t.home.beliefsTitle)}</h2><dl>${t.home.beliefs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
+<section class="wrap split works" id="works"><h2>${esc(t.home.worksTitle)}</h2><ul>${config.apps.map((a) => { const x = a[locale.dir].page; return `<li><a href="/${locale.dir}/${a.id}/"><img src="${icon(a)}" alt="" width="256" height="256"><span><b>${esc(x.name)}${x.name === a.name ? '' : ` <small>${a.name}</small>`}</b><span>${esc(x.tagline)}</span></span></a></li>`; }).join('')}</ul></section>`;
   return { path: '', title: t.home.title, description: t.home.description, body };
 }
 
@@ -109,14 +98,14 @@ const demos = {
 <figcaption><b class="js-only">${esc(x.demoHint)}</b>${esc(t.ui.demo)}</figcaption></figure>`,
 };
 function appPage(locale, app) {
-  const t = content[locale.dir], x = t.apps[app.id], base = `/${locale.dir}/${app.id}/`;
+  const t = content[locale.dir], x = app[locale.dir].page, base = `/${locale.dir}/${app.id}/`;
   const body = `<section class="wrap app-hero">
 <div><img class="app-icon" src="${icon(app)}" alt="" width="256" height="256">
-${logo(app, t)}
+${logo(app, locale)}
 <p class="tagline">${esc(x.tagline)}</p>
 <p>${esc(x.summary)}</p>
 <p class="row">${status(app, t)}<span class="requires">${esc(x.requires)}</span></p></div>
-${demos[app.id](x, t)}
+${demos[app.id]?.(x, t) ?? ''}
 </section>
 <div class="wrap detail">
 <div class="features">${x.sections.map(([h, p]) => `<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}
@@ -124,34 +113,34 @@ ${demos[app.id](x, t)}
 <div class="shots">${x.shots.map(([f, alt]) => `<img src="/assets/img/${f}.webp" alt="${esc(alt)}" width="598" height="1300" loading="lazy">`).join('')}</div>
 </div>
 <p class="wrap links"><a href="${base}support/">${esc(t.ui.support)}</a><a href="${base}privacy/">${esc(t.ui.privacy)}</a></p>`;
-  return { path: `${app.id}/`, title: x.title, description: x.summary, theme: app.id, body };
+  return { path: `${app.id}/`, title: x.title, description: x.summary, theme: app.id, app, body };
 }
 
 // ---- 文件頁 ----
 const para = (p) => Array.isArray(p) ? `<ul>${p.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(p)}</p>`;
-const crumb = (locale, app, t) => `<p class="crumb"><a href="/${locale.dir}/${app.id}/"><img src="${icon(app)}" alt="" width="256" height="256">${esc(t.apps[app.id].name)}</a></p>`;
+const crumb = (locale, app, t) => `<p class="crumb"><a href="/${locale.dir}/${app.id}/"><img src="${icon(app)}" alt="" width="256" height="256">${esc(app[locale.dir].page.name)}</a></p>`;
 
 function privacy(locale, app) {
-  const t = content[locale.dir], d = t.privacy[app.id];
+  const t = content[locale.dir], d = app[locale.dir].privacy;
   const sections = [...d.sections, ...t.policyCommon];
   const body = `<article class="wrap doc">${crumb(locale, app, t)}
 <h1>${esc(d.title)}</h1>
-<p class="meta">${config.policyDate ? `${esc(t.ui.updated)}: <time datetime="${config.policyDate}">${config.policyDate}</time>` : esc(t.ui.undated)}</p>
+<p class="meta">${app.policyDate ? `${esc(t.ui.updated)}: <time datetime="${app.policyDate}">${app.policyDate}</time>` : esc(t.ui.undated)}</p>
 <p class="lead">${esc(d.lead)}</p>
 ${sections.map(([h, ps], i) => `<section><h2>${esc(h)}</h2>${ps.map(para).join('')}${i === 3 ? `<p><a href="${t.appleLink[1]}">${esc(t.appleLink[0])}</a></p>` : ''}</section>`).join('\n')}
 <section><h2>${esc(t.policyContact[0])}</h2><p>${esc(t.policyContact[1])} <a href="${mail(app)}">${app.email}</a></p></section>
 </article>`;
-  return { path: `${app.id}/privacy/`, title: d.title, description: d.lead, theme: app.id, body };
+  return { path: `${app.id}/privacy/`, title: d.title, description: d.lead, theme: app.id, app, body };
 }
 function support(locale, app) {
-  const t = content[locale.dir], d = t.support[app.id];
+  const t = content[locale.dir], d = app[locale.dir].support;
   const body = `<article class="wrap doc">${crumb(locale, app, t)}
 <h1>${esc(d.title)}</h1>
 <p class="lead">${esc(t.support.lead)}</p>
 <section><h2>${esc(t.support.faqTitle)}</h2><div class="faq">${d.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace('reportaproblem.apple.com', '<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>')}</p></details>`).join('')}</div></section>
-<section><h2>${esc(t.support.contactTitle)}</h2><p>${esc(t.support.contact)}</p><p><a class="email" href="${mail(app, t.support.subject(t.apps[app.id].name))}">${app.email}</a></p></section>
+<section><h2>${esc(t.support.contactTitle)}</h2><p>${esc(t.support.contact)}</p><p><a class="email" href="${mail(app, t.support.subject(app[locale.dir].page.name))}">${app.email}</a></p></section>
 </article>`;
-  return { path: `${app.id}/support/`, title: d.title, description: t.support.lead, theme: app.id, body };
+  return { path: `${app.id}/support/`, title: d.title, description: t.support.lead, theme: app.id, app, body };
 }
 function sitePrivacy(locale) {
   const t = content[locale.dir], d = t.site;

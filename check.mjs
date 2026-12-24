@@ -20,5 +20,10 @@ const shape = (v) => Array.isArray(v) ? v.map(shape) : v && typeof v === 'object
 const all = await Promise.all(config.locales.map(async (l) => [l.dir, JSON.stringify(shape((await import(`./src/content/${l.dir}.mjs`)).default))]));
 for (const [dir, s] of all.slice(1)) if (s !== all[0][1]) errors.push(`${dir}：內容結構和 ${all[0][0]} 不同`);
 
+for (const a of config.apps) {
+  const shapes = config.locales.map((l) => JSON.stringify(shape(a[l.dir])));
+  if (new Set(shapes).size > 1) errors.push(`${a.id}：各語言的內容結構不同`);
+}
+
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`檢查通過：${files.length} 個 HTML`);

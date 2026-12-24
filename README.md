@@ -18,11 +18,14 @@ npm run preview
 
 | 要改什麼 | 檔案 |
 | :--- | :--- |
-| 文字 | `src/content/<語言>.mjs` |
-| App 清單、信箱、App Store 連結、草稿開關 | `src/config.mjs` |
+| 首頁和共用文字 | `src/content/<語言>.mjs` |
+| 單一 App 的介紹、政策、支援、信箱、App Store 連結 | `src/apps/<id>.mjs` |
+| App 順序、草稿開關 | `src/config.mjs` |
 | 版面 | `build.mjs`、`src/static/assets/site.css` |
 
-**加一種語言**：複製 `src/content/en.mjs` 翻譯，再到 `src/config.mjs` 的 `locales` 加一行。簡體中文要排在繁體中文前面，並用 `match: ['zh-hans', 'zh-cn', 'zh-sg']`。
+**加一個 App**：複製 `src/apps/floatcalc.mjs` 改內容，把圖示 `icon-<id>.png` 和畫面截圖放進 `src/static/assets/img/`，再加到 `src/config.mjs` 的 `apps`。首頁作品區、次頁、政策、支援和固定網址會自動產生。App 專用的配色（`site.css` 的 `[data-theme]`）和互動示意（`build.mjs` 的 `demos`）可以不做。
+
+**加一種語言**：複製 `src/content/en.mjs` 翻譯，在每個 `src/apps/<id>.mjs` 加上該語言的內容，再到 `src/config.mjs` 的 `locales` 加一行。簡體中文要排在繁體中文前面，並用 `match: ['zh-hans', 'zh-cn', 'zh-sg']`。
 
 ## 固定網址
 
@@ -38,7 +41,7 @@ npm run preview
 
 ## 發布
 
-1. 確認政策內容，在 `src/config.mjs` 把 `draft` 改成 `false`，填好 `policyDate`。
+1. 確認政策內容，在 `src/config.mjs` 把 `draft` 改成 `false`，並在各 App 的檔案填好 `policyDate`。
 2. 執行 `npm run check`，提交 `src/` 和 `docs/`。
 3. GitHub Pages 設定為從 `main` 分支的 `/docs` 發布。
 
