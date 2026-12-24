@@ -1,0 +1,212 @@
+// 把 src/ 產生成 docs/（GitHub Pages 直接發布這個資料夾）。只用 Node 內建功能。
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import config from './src/config.mjs';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const out = join(root, 'docs');
+const content = Object.fromEntries(await Promise.all(
+  config.locales.map(async (l) => [l.dir, (await import(`./src/content/${l.dir}.mjs`)).default]),
+));
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const mail = (app, subject) =>
+  `mailto:${app.email.replace('+', '%2B')}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">`;
+if (!config.draft && !/^\d{4}-\d{2}-\d{2}$/.test(config.policyDate)) throw new Error('正式版要先在 src/config.mjs 填好 policyDate');
+const robots = config.draft ? '<meta name="robots" content="noindex">' : '';
+
+// ---- 共用外框 ----
+function page({ locale, path, title, description, theme = 'studio', body }) {
+  const t = content[locale.dir];
+  const url = (dir, p = path) => `/${dir}/${p}`;
+  const link = (p, label) => `<a href="${url(locale.dir, p)}"${p === path ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  return `<!doctype html>
+<html lang="${locale.tag}" data-theme="${theme}">
+<head>
+<meta charset="utf-8">
+${csp}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+${robots}
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${config.origin}${url(locale.dir)}">
+${config.locales.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${config.origin}${url(l.dir)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${config.origin}/${path}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${config.origin}${url(locale.dir)}">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">${esc(t.ui.skip)}</a>
+${config.draft ? `<p class="draft">${esc(t.ui.draft)}</p>` : ''}
+<header class="top wrap">
+<a class="wordmark" href="/${locale.dir}/">${config.studio}</a>
+<nav aria-label="Apps">${config.apps.map((a) => link(`${a.id}/`, t.apps[a.id].name)).join('')}</nav>
+<details class="lang">
+<summary><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.4 2.3 3.3 4.8 3.3 7.5s-.9 5.2-3.3 7.5C7.6 15.2 6.7 12.7 6.7 10S7.6 4.8 10 2.5"/></svg><span class="vh">${esc(t.ui.language)}: </span>${esc(locale.name)}</summary>
+<ul>${config.locales.map((l) => `<li><a href="${url(l.dir)}" lang="${l.tag}" hreflang="${l.tag}" data-lang="${l.dir}"${l === locale ? ' aria-current="true"' : ''}>${esc(l.name)}</a></li>`).join('')}</ul>
+</details>
+</header>
+<main id="main" tabindex="-1">
+${body}
+</main>
+<footer class="wrap">
+<div>${config.apps.map((a) => `<section><h2>${esc(t.apps[a.id].name)}</h2><ul><li>${link(`${a.id}/privacy/`, t.ui.privacy)}</li><li>${link(`${a.id}/support/`, t.ui.support)}</li></ul></section>`).join('')}
+<section><h2>${config.studio}</h2><ul><li>${link('', t.ui.home)}</li><li>${link('website-privacy/', t.ui.sitePrivacy)}</li></ul></section></div>
+</footer>
+</body>
+</html>
+`;
+}
+
+const logo = (app, t, tag = 'h1') => {
+  // 中文品牌名用手寫字標；其他語言用文字。
+  const zh = /^浮/.test(t.apps[app.id].name);
+  return zh
+    ? `<${tag} class="logo"><img src="/assets/img/logo-${app.id}.svg" alt="${t.apps[app.id].name}"><span>${app.name}</span></${tag}>`
+    : `<${tag} class="logo"><span class="latin">${app.name}</span></${tag}>`;
+};
+const icon = (app) => `/assets/img/icon-${app.id}.png`;
+const status = (app, t) => app.appStore
+  ? `<a class="store" href="${esc(app.appStore)}">${esc(t.ui.appStore)}</a>`
+  : '';
+
+// ---- 首頁 ----
+function home(locale) {
+  const t = content[locale.dir];
+  const body = `<section class="hero wrap">
+<h1>${esc(t.home.h1)}</h1>
+<p class="lead">${esc(t.home.lead)}</p>
+</section>
+<div class="horizon" aria-hidden="true">${config.apps.map((a) => `<div><img src="${icon(a)}" alt="" width="256" height="256"><img src="${icon(a)}" alt="" width="256" height="256"></div>`).join('')}</div>
+<div class="wrap panels">
+${config.apps.map((a) => { const x = t.apps[a.id]; return `<section class="panel" data-theme="${a.id}">
+<div>${logo(a, t, 'h2')}
+<p class="tagline">${esc(x.tagline)}</p>
+<p>${esc(x.summary)}</p>
+<p class="row"><a class="button" href="/${locale.dir}/${a.id}/">${esc(t.ui.more(x.name))}</a>${status(a, t)}</p></div>
+<div class="peek"><img src="/assets/img/${x.shots[0][0]}.webp" alt="${esc(x.shots[0][1])}" width="598" height="1300" loading="lazy"></div>
+</section>`; }).join('\n')}
+</div>
+<section class="wrap beliefs"><h2>${esc(t.home.beliefsTitle)}</h2><dl>${t.home.beliefs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`;
+  return { path: '', title: t.home.title, description: t.home.description, body };
+}
+
+// ---- App 頁 ----
+const demos = {
+  floatcalc: (x, t) => `<figure class="demo demo-calc">
+<div class="stage" role="group" aria-label="${esc(x.demoLabel)}">
+<div class="receipt"><b>${esc(x.demoTitle)}</b>${x.demoItems.map(([n, v], i) => `<button type="button" data-amount="${v}" aria-pressed="${i < 2}"><span>${esc(n)}</span><span class="amount">${v}</span><span class="badge" aria-hidden="true">${i < 2 ? i + 1 : ''}</span></button>`).join('')}</div>
+<p class="total"><span>${esc(x.demoTotal)}</span><small aria-hidden="true">${x.demoItems.slice(0, 2).map((i) => i[1]).join(' + ')}</small><output aria-live="polite">${x.demoItems[0][1] + x.demoItems[1][1]}</output></p>
+</div>
+<figcaption><b class="js-only">${esc(x.demoHint)}</b>${esc(t.ui.demo)}</figcaption></figure>`,
+};
+function appPage(locale, app) {
+  const t = content[locale.dir], x = t.apps[app.id], base = `/${locale.dir}/${app.id}/`;
+  const body = `<section class="wrap app-hero">
+<div><img class="app-icon" src="${icon(app)}" alt="" width="256" height="256">
+${logo(app, t)}
+<p class="tagline">${esc(x.tagline)}</p>
+<p>${esc(x.summary)}</p>
+<p class="row">${status(app, t)}<span class="requires">${esc(x.requires)}</span></p></div>
+${demos[app.id](x, t)}
+</section>
+<div class="wrap detail">
+<div class="features">${x.sections.map(([h, p]) => `<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}
+<section class="plan"><h2>${esc(x.planTitle)}</h2>${x.plan.map((p) => `<p>${esc(p)}</p>`).join('')}</section></div>
+<div class="shots">${x.shots.map(([f, alt]) => `<img src="/assets/img/${f}.webp" alt="${esc(alt)}" width="598" height="1300" loading="lazy">`).join('')}</div>
+</div>
+<p class="wrap links"><a href="${base}support/">${esc(t.ui.support)}</a><a href="${base}privacy/">${esc(t.ui.privacy)}</a></p>`;
+  return { path: `${app.id}/`, title: x.title, description: x.summary, theme: app.id, body };
+}
+
+// ---- 文件頁 ----
+const para = (p) => Array.isArray(p) ? `<ul>${p.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(p)}</p>`;
+const crumb = (locale, app, t) => `<p class="crumb"><a href="/${locale.dir}/${app.id}/"><img src="${icon(app)}" alt="" width="256" height="256">${esc(t.apps[app.id].name)}</a></p>`;
+
+function privacy(locale, app) {
+  const t = content[locale.dir], d = t.privacy[app.id];
+  const sections = [...d.sections, ...t.policyCommon];
+  const body = `<article class="wrap doc">${crumb(locale, app, t)}
+<h1>${esc(d.title)}</h1>
+<p class="meta">${config.policyDate ? `${esc(t.ui.updated)}: <time datetime="${config.policyDate}">${config.policyDate}</time>` : esc(t.ui.undated)}</p>
+<p class="lead">${esc(d.lead)}</p>
+${sections.map(([h, ps], i) => `<section><h2>${esc(h)}</h2>${ps.map(para).join('')}${i === 3 ? `<p><a href="${t.appleLink[1]}">${esc(t.appleLink[0])}</a></p>` : ''}</section>`).join('\n')}
+<section><h2>${esc(t.policyContact[0])}</h2><p>${esc(t.policyContact[1])} <a href="${mail(app)}">${app.email}</a></p></section>
+</article>`;
+  return { path: `${app.id}/privacy/`, title: d.title, description: d.lead, theme: app.id, body };
+}
+function support(locale, app) {
+  const t = content[locale.dir], d = t.support[app.id];
+  const body = `<article class="wrap doc">${crumb(locale, app, t)}
+<h1>${esc(d.title)}</h1>
+<p class="lead">${esc(t.support.lead)}</p>
+<section><h2>${esc(t.support.faqTitle)}</h2><div class="faq">${d.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace('reportaproblem.apple.com', '<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>')}</p></details>`).join('')}</div></section>
+<section><h2>${esc(t.support.contactTitle)}</h2><p>${esc(t.support.contact)}</p><p><a class="email" href="${mail(app, t.support.subject(t.apps[app.id].name))}">${app.email}</a></p></section>
+</article>`;
+  return { path: `${app.id}/support/`, title: d.title, description: t.support.lead, theme: app.id, body };
+}
+function sitePrivacy(locale) {
+  const t = content[locale.dir], d = t.site;
+  const body = `<article class="wrap doc"><h1>${esc(d.title)}</h1><p class="lead">${esc(d.lead)}</p>
+${d.sections.map(([h, ps]) => `<section><h2>${esc(h)}</h2>${ps.map(para).join('')}</section>`).join('\n')}
+<p><a href="${d.link[1]}">${esc(d.link[0])}</a></p></article>`;
+  return { path: 'website-privacy/', title: `${d.title} | ${config.studio}`, description: d.lead, body };
+}
+
+// ---- 不含語言的固定網址：依使用者語言轉址 ----
+function router(path, title) {
+  const langs = config.locales.map((l) => ({ dir: l.dir, match: l.match }));
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+${csp}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+${robots}
+<title>${esc(title)}</title>
+${config.locales.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${config.origin}/${l.dir}/${path}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${config.origin}/${path}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/route.js" data-path="${path}" data-langs="${esc(JSON.stringify(langs))}"></script>
+</head>
+<body><main class="wrap choose"><h1>${esc(title)}</h1><ul>${config.locales.map((l) => `<li><a href="/${l.dir}/${path}" lang="${l.tag}">${esc(l.name)}</a></li>`).join('')}</ul></main></body>
+</html>
+`;
+}
+
+// ---- 輸出 ----
+async function write(path, html) {
+  const file = join(out, path);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, html.replace(/\n{2,}/g, '\n'));
+}
+await rm(out, { recursive: true, force: true });
+await cp(join(root, 'src/static'), out, { recursive: true });
+await write('.nojekyll', '');
+
+const paths = new Map();
+for (const locale of config.locales) {
+  const pages = [home(locale), sitePrivacy(locale),
+    ...config.apps.flatMap((a) => [appPage(locale, a), privacy(locale, a), support(locale, a)])];
+  for (const p of pages) {
+    await write(`${locale.dir}/${p.path}index.html`, page({ locale, ...p }));
+    if (!paths.has(p.path)) paths.set(p.path, p.title);
+  }
+}
+for (const [path, title] of paths) await write(`${path}index.html`, router(path, path ? title : config.studio));
+
+await write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8">${csp}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="robots" content="noindex"><title>404 | ${config.studio}</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap choose"><h1>Page not found</h1><p lang="zh-Hant">找不到這個頁面。</p><ul>${config.locales.map((l) => `<li><a href="/${l.dir}/" lang="${l.tag}">${config.studio} (${esc(l.name)})</a></li>`).join('')}</ul></main></body></html>`);
+if (!config.draft) {
+  await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${config.locales.flatMap((l) => [...paths.keys()].map((p) => `<url><loc>${config.origin}/${l.dir}/${p}</loc></url>`)).join('')}</urlset>`);
+}
+console.log(`完成：${paths.size} 頁 × ${config.locales.length} 種語言${config.draft ? '（草稿）' : ''}`);

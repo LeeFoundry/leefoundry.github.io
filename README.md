@@ -1,0 +1,47 @@
+# LeeFoundry 網站
+
+LeeFoundry 的公開網站：首頁、各 App 介紹、隱私權政策和支援。純靜態網頁，沒有第三方套件、分析工具或 Cookie。
+
+## 修改和預覽
+
+需要 Node 20 以上。
+
+```bash
+npm run check
+```
+
+```bash
+npm run preview
+```
+
+預覽網址是 http://127.0.0.1:4173 。`src/` 是原始內容，`docs/` 是產生的網站，請不要直接改 `docs/`。
+
+| 要改什麼 | 檔案 |
+| :--- | :--- |
+| 文字 | `src/content/<語言>.mjs` |
+| App 清單、信箱、App Store 連結、草稿開關 | `src/config.mjs` |
+| 版面 | `build.mjs`、`src/static/assets/site.css` |
+
+**加一種語言**：複製 `src/content/en.mjs` 翻譯，再到 `src/config.mjs` 的 `locales` 加一行。簡體中文要排在繁體中文前面，並用 `match: ['zh-hans', 'zh-cn', 'zh-sg']`。
+
+## 固定網址
+
+這些網址會放進 App 和 App Store，不可以改名。它們會依使用者的語言轉到對應頁面。
+
+- `/floatcalc/privacy/`、`/floatcalc/support/`
+
+直接指定語言時，在前面加 `/zh-hant` 或 `/en`。
+
+## 語言怎麼決定
+
+沒有語言的網址會先用使用者手動選過的語言，沒有才看瀏覽器語言，都不符合就用英文。已經帶語言的網址不會自動跳轉。
+
+## 發布
+
+1. 確認政策內容，在 `src/config.mjs` 把 `draft` 改成 `false`，填好 `policyDate`。
+2. 執行 `npm run check`，提交 `src/` 和 `docs/`。
+3. GitHub Pages 設定為從 `main` 分支的 `/docs` 發布。
+
+App 的資料處理方式改變時（例如新增權限、連網或備份方式），要同時更新隱私權政策。
+
+手寫字標「浮點」以辰宇落雁體（SIL Open Font License 1.1）的字形製作。
