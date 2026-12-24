@@ -20,7 +20,10 @@ export default {
         ['不確定的數字由你確認', '不確定的數字會標示「待確認」，供你檢查與修改。辨識結果可能有誤，請再次核對重要金額。'],
         ['可查詢與修改計算紀錄', '每次計算都留有步驟，可以搜尋、修改數字再重算。'],
       ],
-      shots: [['floatcalc-home-zh-hant', '浮點首頁，上方選擇圖片或檔案，下方是計算機']],
+      shots: [
+        ['floatcalc-photo-zh-hant', '點選收據上的 380 和 120，下方計算機顯示合計 500'],
+        ['floatcalc-home-zh-hant', '浮點首頁，上方選擇圖片或檔案，下方是計算機'],
+      ],
       planTitle: '免費版和 Pro',
       plan: ['計算機和計算歷史免費。免費版每天可加入 1 份新圖片或 PDF，並保留最新 1 份草稿。', 'Pro 不限每天張數，最多保留 20 份草稿，並提供更多主題和按鍵手感，一次買斷。'],
     },
@@ -88,7 +91,10 @@ export default {
         ['It asks when a number is unclear', 'Uncertain numbers are flagged for you to check or correct. Recognition can make mistakes, so check important amounts yourself.'],
         ['Find a calculation later', 'Every calculation keeps its steps. Search for one, correct a number and it recalculates.'],
       ],
-      shots: [['floatcalc-home-en', 'FloatCalc home screen, with picture and file options above a calculator']],
+      shots: [
+        ['floatcalc-photo-en', '380 and 120 tapped on a receipt, with the calculator below showing 500'],
+        ['floatcalc-home-en', 'FloatCalc home screen, with picture and file options above a calculator'],
+      ],
       planTitle: 'Free and Pro',
       plan: ['The calculator and history are free. You can add 1 new picture or PDF a day and keep your latest draft.', 'Pro removes the daily limit, keeps up to 20 drafts and adds more themes and key feels, with a one-time purchase.'],
     },
