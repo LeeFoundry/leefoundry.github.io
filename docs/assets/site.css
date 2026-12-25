@@ -130,6 +130,10 @@ p, li, dd { text-wrap: pretty; }
 .plan { padding: 1.5rem 1.6rem 1.6rem !important; border-radius: 24px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shadow); }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.2rem; }
 .shots img { width: 100%; max-width: 19rem; margin-inline: auto; border-radius: 30px; border: 1px solid var(--edge); box-shadow: 0 16px 40px rgb(0 0 0 / .26); }
+/* 還沒有截圖的 App：文字改成兩欄 */
+.app-hero:not(:has(.demo)) { grid-template-columns: minmax(0, 40rem); }
+.text-only { grid-template-columns: 1fr; padding-top: 0; }
+.text-only .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); column-gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .links { display: flex; flex-wrap: wrap; gap: .3rem 1.8rem; }
 .links a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
 

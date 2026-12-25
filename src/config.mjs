@@ -1,4 +1,5 @@
 import floatcalc from './apps/floatcalc.mjs';
+import cleansnap from './apps/cleansnap.mjs';
 
 // 全站設定。發布前要確認的項目都在這裡。
 export default {
@@ -16,5 +17,5 @@ export default {
   ],
 
   // 依顯示順序排列。要加 App：新增 src/apps/<id>.mjs 和圖檔，再加到這裡。
-  apps: [floatcalc],
+  apps: [floatcalc, cleansnap],
 };

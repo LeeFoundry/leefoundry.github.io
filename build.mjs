@@ -107,10 +107,10 @@ ${logo(app, locale)}
 <p class="row">${status(app, t)}<span class="requires">${esc(x.requires)}</span></p></div>
 ${demos[app.id]?.(x, t) ?? ''}
 </section>
-<div class="wrap detail">
+<div class="wrap detail${x.shots.length ? '' : ' text-only'}">
 <div class="features">${x.sections.map(([h, p]) => `<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}
 <section class="plan"><h2>${esc(x.planTitle)}</h2>${x.plan.map((p) => `<p>${esc(p)}</p>`).join('')}</section></div>
-<div class="shots">${x.shots.map(([f, alt]) => `<img src="/assets/img/${f}.webp" alt="${esc(alt)}" width="598" height="1300" loading="lazy">`).join('')}</div>
+${x.shots.length ? `<div class="shots">${x.shots.map(([f, alt]) => `<img src="/assets/img/${f}.webp" alt="${esc(alt)}" width="598" height="1300" loading="lazy">`).join('')}</div>` : ''}
 </div>
 <p class="wrap links"><a href="${base}support/">${esc(t.ui.support)}</a><a href="${base}privacy/">${esc(t.ui.privacy)}</a></p>`;
   return { path: `${app.id}/`, title: x.title, description: x.summary, theme: app.id, app, body };

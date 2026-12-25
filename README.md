@@ -32,6 +32,7 @@ npm run preview
 這些網址會放進 App 和 App Store，不可以改名。它們會依使用者的語言轉到對應頁面。
 
 - `/floatcalc/privacy/`、`/floatcalc/support/`
+- `/cleansnap/privacy/`、`/cleansnap/support/`
 
 直接指定語言時，在前面加 `/zh-hant` 或 `/en`。
 
