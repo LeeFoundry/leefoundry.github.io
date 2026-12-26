@@ -23,16 +23,14 @@ const robots = config.draft ? '<meta name="robots" content="noindex">' : '';
 const appsIn = (l) => config.apps.filter((a) => a[l.dir]);
 const localesFor = (path) => {
   const app = config.apps.find((a) => path.startsWith(`${a.id}/`));
-  return config.locales.filter((l) => app ? app[l.dir] : !l.appsOnly);
+  return config.locales.filter((l) => !app || app[l.dir]);
 };
 
 // ---- 共用外框 ----
 function page({ locale, path, title, description, theme = 'studio', app, body }) {
   const t = content[locale.dir];
   const url = (dir, p = path) => `/${dir}/${p}`;
-  // 這個語言沒有的共用頁面，改連到不含語言的固定網址。
-  const base = locale.appsOnly ? '' : `/${locale.dir}`;
-  const link = (p, label) => `<a href="${app && p.startsWith(`${app.id}/`) ? url(locale.dir, p) : `${base}/${p}`}"${p === path ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  const link = (p, label) => `<a href="${url(locale.dir, p)}"${p === path ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
   return `<!doctype html>
 <html lang="${locale.tag}" data-theme="${theme}">
 <head>
@@ -58,8 +56,8 @@ ${localesFor(path).map((l) => `<link rel="alternate" hreflang="${l.tag}" href="$
 <a class="skip" href="#main">${esc(t.ui.skip)}</a>
 ${config.draft ? `<p class="draft">${esc(t.ui.draft)}</p>` : ''}
 <header class="top wrap">
-${path ? `<a class="wordmark" href="${base}/">${config.studio}</a>` : ''}
-<nav><a href="${base}/#works">${esc(t.home.worksTitle)}</a></nav>
+${path ? `<a class="wordmark" href="/${locale.dir}/">${config.studio}</a>` : ''}
+<nav><a href="/${locale.dir}/#works">${esc(t.home.worksTitle)}</a></nav>
 <details class="lang">
 <summary><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.4 2.3 3.3 4.8 3.3 7.5s-.9 5.2-3.3 7.5C7.6 15.2 6.7 12.7 6.7 10S7.6 4.8 10 2.5"/></svg><span class="vh">${esc(t.ui.language)}: </span>${esc(locale.name)}</summary>
 <ul>${localesFor(path).map((l) => `<li><a href="${url(l.dir)}" lang="${l.tag}" hreflang="${l.tag}" data-lang="${l.dir}"${l === locale ? ' aria-current="true"' : ''}>${esc(l.name)}</a></li>`).join('')}</ul>
@@ -70,7 +68,7 @@ ${body}
 </main>
 <footer class="wrap">
 <div>${app ? `<section><h2>${esc(app[locale.dir].page.name)}</h2><ul><li>${link(`${app.id}/`, t.ui.about)}</li><li>${link(`${app.id}/privacy/`, t.ui.privacy)}</li><li>${link(`${app.id}/support/`, t.ui.support)}</li></ul></section>` : ''}
-<section><h2>${config.studio}</h2><ul><li>${link('', t.ui.home)}</li><li><a href="${base}/#works">${esc(t.home.worksTitle)}</a></li><li>${link('website-privacy/', t.ui.sitePrivacy)}</li></ul></section></div>
+<section><h2>${config.studio}</h2><ul><li>${link('', t.ui.home)}</li><li><a href="/${locale.dir}/#works">${esc(t.home.worksTitle)}</a></li><li>${link('website-privacy/', t.ui.sitePrivacy)}</li></ul></section></div>
 </footer>
 </body>
 </html>
@@ -93,7 +91,7 @@ function home(locale) {
 <div class="intro"><p class="statement">${esc(t.home.statement)}</p><p class="why">${esc(t.home.why)}</p></div>
 </section>
 <section class="wrap split beliefs"><h2>${esc(t.home.beliefsTitle)}</h2><dl>${t.home.beliefs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
-<section class="wrap split works" id="works"><h2>${esc(t.home.worksTitle)}</h2><ul>${appsIn(locale).filter((a) => !a.unlisted).map((a) => { const x = a[locale.dir].page; return `<li><a href="/${locale.dir}/${a.id}/"><img src="${icon(a)}" alt="" width="256" height="256"><span><b>${esc(x.name)}${x.name === a.name ? '' : ` <small>${a.name}</small>`}</b><span>${esc(x.tagline)}</span></span></a></li>`; }).join('')}</ul></section>`;
+<section class="wrap split works" id="works"><h2>${esc(t.home.worksTitle)}</h2><ul>${appsIn(locale).map((a) => { const x = a[locale.dir].page; return `<li><a href="/${locale.dir}/${a.id}/"><img src="${icon(a)}" alt="" width="256" height="256"><span><b>${esc(x.name)}${x.name === a.name ? '' : ` <small>${a.name}</small>`}</b><span>${esc(x.tagline)}</span></span></a></li>`; }).join('')}</ul></section>`;
   return { path: '', title: t.home.title, description: t.home.description, body };
 }
 
@@ -200,7 +198,7 @@ await write('.nojekyll', '');
 
 const paths = new Map();
 for (const locale of config.locales) {
-  const pages = [...(locale.appsOnly ? [] : [home(locale), sitePrivacy(locale)]),
+  const pages = [home(locale), sitePrivacy(locale),
     ...appsIn(locale).flatMap((a) => [appPage(locale, a), privacy(locale, a), support(locale, a)])];
   for (const p of pages) {
     await write(`${locale.dir}/${p.path}index.html`, page({ locale, ...p }));
@@ -209,7 +207,7 @@ for (const locale of config.locales) {
 }
 for (const [path, title] of paths) await write(`${path}index.html`, router(path, path ? title : config.studio));
 
-await write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8">${csp}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="robots" content="noindex"><title>404 | ${config.studio}</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap choose"><h1>Page not found</h1><p lang="zh-Hant">找不到這個頁面。</p><ul>${localesFor('').map((l) => `<li><a href="/${l.dir}/" lang="${l.tag}">${config.studio} (${esc(l.name)})</a></li>`).join('')}</ul></main></body></html>`);
+await write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8">${csp}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="robots" content="noindex"><title>404 | ${config.studio}</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap choose"><h1>Page not found</h1><p lang="zh-Hant">找不到這個頁面。</p><ul>${config.locales.map((l) => `<li><a href="/${l.dir}/" lang="${l.tag}">${config.studio} (${esc(l.name)})</a></li>`).join('')}</ul></main></body></html>`);
 if (!config.draft) {
   await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${config.locales.flatMap((l) => [...paths.keys()].filter((p) => localesFor(p).includes(l)).map((p) => `<url><loc>${config.origin}/${l.dir}/${p}</loc></url>`)).join('')}</urlset>`);
 }

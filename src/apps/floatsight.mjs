@@ -5,7 +5,6 @@ export default {
   email: 'leefoundry2026+floatsight@gmail.com',
   appStore: '',
   policyDate: '2026-12-26',
-  unlisted: true, // 首頁的作品區暫不列出
   logoIn: ['zh-hant'],
   'zh-hant': {
     page: {

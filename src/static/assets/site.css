@@ -48,6 +48,7 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2 { line-height: 1.25; text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 :lang(zh) .tagline, :lang(zh) .statement, :lang(ja) .tagline { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ja) .statement { word-break: auto-phrase; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; padding: .6rem 1rem; background: var(--bottom); border-radius: 8px; }
 .skip:focus { top: 1rem; }

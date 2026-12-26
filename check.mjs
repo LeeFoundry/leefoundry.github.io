@@ -17,8 +17,7 @@ for (const f of files) {
 
 const shape = (v) => Array.isArray(v) ? v.map(shape) : v && typeof v === 'object'
   ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape(v[k])])) : typeof v;
-// appsOnly 的語言沒有首頁和網站隱私說明，不比對。
-const all = await Promise.all(config.locales.filter((l) => !l.appsOnly).map(async (l) => [l.dir, JSON.stringify(shape((await import(`./src/content/${l.dir}.mjs`)).default))]));
+const all = await Promise.all(config.locales.map(async (l) => [l.dir, JSON.stringify(shape((await import(`./src/content/${l.dir}.mjs`)).default))]));
 for (const [dir, s] of all.slice(1)) if (s !== all[0][1]) errors.push(`${dir}：內容結構和 ${all[0][0]} 不同`);
 
 for (const a of config.apps) {
