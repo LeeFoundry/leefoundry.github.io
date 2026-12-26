@@ -1,3 +1,4 @@
+import floatsight from './apps/floatsight.mjs';
 import floatcalc from './apps/floatcalc.mjs';
 import cleansnap from './apps/cleansnap.mjs';
 
@@ -14,8 +15,11 @@ export default {
   locales: [
     { dir: 'en', tag: 'en', name: 'English', match: ['en'] },
     { dir: 'zh-hant', tag: 'zh-Hant', name: '繁體中文', match: ['zh'] },
+    // appsOnly：只有 App 的頁面，還沒有首頁和網站隱私說明；這兩處的連結會改用不含語言的固定網址。
+    { dir: 'ja', tag: 'ja', name: '日本語', match: ['ja'], appsOnly: true },
   ],
 
   // 依顯示順序排列。要加 App：新增 src/apps/<id>.mjs 和圖檔，再加到這裡。
-  apps: [floatcalc, cleansnap],
+  // App 檔案裡沒有某個語言的內容時，該語言就不列出這個 App。
+  apps: [floatsight, floatcalc, cleansnap],
 };

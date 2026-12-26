@@ -12,6 +12,28 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
 });
 
+// 浮映示意：拖曳小卡
+const card = document.querySelector('[data-drag]');
+if (card) {
+  let x = 0, y = 0, from = null;
+  card.addEventListener('pointerdown', (e) => {
+    const s = card.parentElement.getBoundingClientRect(), c = card.getBoundingClientRect();
+    from = { px: e.clientX, py: e.clientY, x, y, l: s.left - c.left, r: s.right - c.right, t: s.top - c.top, b: s.bottom - c.bottom };
+    card.setPointerCapture(e.pointerId);
+    card.classList.add('dragging');
+  });
+  card.addEventListener('pointermove', (e) => {
+    if (!from) return;
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+    x = from.x + clamp(e.clientX - from.px, from.l + 10, from.r - 10);
+    y = from.y + clamp(e.clientY - from.py, from.t + 10, from.b - 10);
+    card.style.translate = `${x}px ${y}px`;
+  });
+  const end = () => { from = null; card.classList.remove('dragging'); };
+  card.addEventListener('pointerup', end);
+  card.addEventListener('pointercancel', end);
+}
+
 // 浮點示意：點金額加入或移除
 const rows = [...document.querySelectorAll('[data-amount]')];
 if (rows.length) {

@@ -25,16 +25,17 @@ npm run preview
 
 **加一個 App**：複製 `src/apps/floatcalc.mjs` 改內容，把圖示 `icon-<id>.png` 和畫面截圖放進 `src/static/assets/img/`，再加到 `src/config.mjs` 的 `apps`。首頁作品區、次頁、政策、支援和固定網址會自動產生。App 專用的配色（`site.css` 的 `[data-theme]`）和互動示意（`build.mjs` 的 `demos`）可以不做。
 
-**加一種語言**：複製 `src/content/en.mjs` 翻譯，在每個 `src/apps/<id>.mjs` 加上該語言的內容，再到 `src/config.mjs` 的 `locales` 加一行。簡體中文要排在繁體中文前面，並用 `match: ['zh-hans', 'zh-cn', 'zh-sg']`。
+**加一種語言**：複製 `src/content/en.mjs` 翻譯，在 `src/apps/<id>.mjs` 加上該語言的內容（沒有加的 App 不會出現在該語言），再到 `src/config.mjs` 的 `locales` 加一行。簡體中文要排在繁體中文前面，並用 `match: ['zh-hans', 'zh-cn', 'zh-sg']`。
 
 ## 固定網址
 
 這些網址會放進 App 和 App Store，不可以改名。它們會依使用者的語言轉到對應頁面。
 
+- `/floatsight/privacy/`、`/floatsight/support/`
 - `/floatcalc/privacy/`、`/floatcalc/support/`
 - `/cleansnap/privacy/`、`/cleansnap/support/`
 
-直接指定語言時，在前面加 `/zh-hant` 或 `/en`。
+直接指定語言時，在前面加 `/zh-hant`、`/en` 或 `/ja`（日文目前只有浮映）。
 
 ## 語言怎麼決定
 
@@ -48,4 +49,4 @@ npm run preview
 
 App 的資料處理方式改變時（例如新增權限、連網或備份方式），要同時更新隱私權政策。
 
-手寫字標「浮點」以辰宇落雁體（SIL Open Font License 1.1）的字形製作。
+手寫字標「浮點」和「浮映」以辰宇落雁體（SIL Open Font License 1.1）的字形製作。
