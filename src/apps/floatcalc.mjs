@@ -4,7 +4,7 @@ export default {
   name: 'FloatCalc',
   email: 'leefoundry2026+floatcalc@gmail.com',
   appStore: '',
-  policyDate: '2026-12-24', // 政策生效日（YYYY-MM-DD），政策有變動時更新
+  policyDate: '2026-12-26', // 政策生效日（YYYY-MM-DD），政策有變動時更新
   logoIn: ['zh-hant'], // 用手寫字標的語言，圖檔是 assets/img/logo-<id>.svg
   'zh-hant': {
     page: {
@@ -29,6 +29,7 @@ export default {
     },
     privacy: {
       title: '浮點 FloatCalc 隱私權政策',
+      operator: 'LeeFoundry 由個人開發者營運。',
       lead: '圖片辨識和計算都在手機上完成，沒有伺服器、廣告、分析或追蹤。照片、算式和歷史存在你的裝置裡，我們不會收到。如果你開啟 iCloud 備份或把手機備份到電腦，這些內容可能會包含在你自己的備份裡。',
       sections: [
         ['我們收集的資料', [
@@ -52,7 +53,7 @@ export default {
           '如果你在 iOS 設定中同意與開發者分享分析資料，Apple 可能會提供我們當機和使用狀況的報告。',
           'Apple 如何處理這些資料，請見 Apple 的隱私權政策。',
         ]],
-        ['分享給第三方', ['我們不販售你的資料，也不會提供給廣告或數據公司。你寄來的信件由 Google 的 Gmail 服務代為傳送與儲存，Google 依其服務條款與隱私權政策保護這些資料，我們認為其保護程度與本政策相同或同等。除此之外，我們不會將你的資料提供給其他第三方。']],
+        ['分享給第三方', ['我們不販售你的資料，也不會提供給廣告或數據公司。你寄來的信件由 Google 的 Gmail 服務代為傳送與儲存，伺服器可能位於你所在的國家或地區以外。Google 依其服務條款與隱私權政策保護這些資料，我們認為其保護程度與本政策相同或同等。除此之外，我們不會將你的資料提供給其他第三方。']],
         ['備份、保留與刪除', [
           '如果你開啟 iCloud 備份或把手機備份到電腦，照片、算式、歷史和尚未載入的分享內容可能會包含在你自己的備份裡。iCloud 備份存放在你的 Apple 帳號，我們無法取得。',
           '免費版保留 1 份照片草稿，Pro 最多保留 20 份。達到上限後載入新照片時，浮點會先請你確認。確認後，最舊的照片草稿和使用該照片數字的計算會一起刪除，其他計算會保留在「歷史」中。',
@@ -60,7 +61,7 @@ export default {
           '從首頁開啟「歷史紀錄」頁面，點一下「清除歷史紀錄」，會刪除歷史中的所有計算紀錄與照片草稿。計算機為還原而保存的先前步驟也會一併刪除。計算機上正在顯示的算式會保留，須使用「清除所有草稿與圖片」清除。從計算機開啟的歷史中，「清除歷史紀錄」只會清除目前這份草稿的紀錄與先前步驟。',
           '你也可以在歷史中個別刪除。刪除單筆計算不會刪除其照片草稿，照片草稿須另外刪除。該筆計算的步驟也可能仍保存在裝置上，使用「清除歷史紀錄」即可一併刪除。以上刪除均無法復原。',
           '刪除 App 會刪除裝置上的所有浮點資料。備份中的資料須另外刪除。',
-          '想刪除寄給我們的信件，請用同一個地址來信告知。',
+          '寄送意見回饋純屬自願，不寄送不影響 App 的任何功能。對於你寄給我們的信件與其中的個人資料，你可以要求查詢或閱覽、取得複製本、補充或更正、停止蒐集、處理或利用，或刪除。請用同一個電子郵件地址來信告知。',
         ]],
       ],
     },
@@ -100,6 +101,7 @@ export default {
     },
     privacy: {
       title: 'FloatCalc Privacy Policy',
+      operator: 'LeeFoundry is run by an individual developer.',
       lead: 'Number recognition and calculations run on your device, with no servers, ads, analytics, or tracking. Your photos, calculations, and history are stored on your device, and we never receive them. If you use iCloud Backup or back up to a computer, this content may be included in your own backups.',
       sections: [
         ['Information we collect', [
@@ -123,7 +125,7 @@ export default {
           'If you have agreed in iOS Settings to share analytics with developers, Apple may give us crash and usage reports.',
           'Apple’s privacy policy explains how Apple handles this information.',
         ]],
-        ['Sharing with third parties', ['We do not sell your information or give it to advertising or data companies. Emails you send us are delivered and stored by Google’s Gmail service on our behalf. Google protects this information under its terms and privacy policy, which we consider the same as or equal to the protection described in this policy. We do not share your information with any other third party.']],
+        ['Sharing with third parties', ['We do not sell your information or give it to advertising or data companies. Emails you send us are delivered and stored by Google’s Gmail service on our behalf, on servers that may be outside your country or region. Google protects this information under its terms and privacy policy, which we consider the same as or equal to the protection described in this policy. We do not share your information with any other third party.']],
         ['Backups, retention and deletion', [
           'If you use iCloud Backup or back up to a computer, your photos, calculations, history and shared content that has not been loaded may be included in your own backups. iCloud backups are stored in your Apple Account, and we cannot access them.',
           'The free version keeps 1 photo draft, and Pro keeps up to 20. When you load a new photo at the limit, FloatCalc asks you to confirm first. If you confirm, the oldest photo draft is deleted along with calculations that use numbers from that photo. Other calculations stay in History.',
@@ -131,7 +133,7 @@ export default {
           'On the History page opened from the Home screen, “Clear History” deletes all calculations in History and all photo drafts. It also deletes the earlier steps saved to restore the calculator. The calculation currently shown on the calculator is kept. Use “Clear All Drafts & Photos” to clear it. In the History panel opened from the calculator, “Clear History” clears only the current draft’s history and earlier steps.',
           'You can also delete items one by one in History. Deleting a single calculation does not delete its photo draft, which has to be deleted separately. The steps of that calculation may also remain saved on your device. “Clear History” deletes them. None of these deletions can be undone.',
           'Deleting the app deletes all FloatCalc data on the device. Data in backups has to be deleted separately.',
-          'To have your emails to us deleted, write to us from the same address.',
+          'Sending feedback is voluntary, and not sending it does not affect any feature of the app. For the emails you send us and the personal information in them, you can ask us to let you review them, give you a copy, supplement or correct them, stop collecting, processing or using them, or delete them. Write to us from the same address.',
         ]],
       ],
     },

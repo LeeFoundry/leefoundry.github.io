@@ -141,7 +141,7 @@ function privacy(locale, app) {
 <p class="meta">${app.policyDate ? `${esc(t.ui.updated)}: <time datetime="${app.policyDate}">${app.policyDate}</time>` : esc(t.ui.undated)}</p>
 <p class="lead">${esc(d.lead)}</p>
 ${sections.map(([h, ps], i) => `<section><h2>${esc(h)}</h2>${ps.map(para).join('')}${i === 3 ? `<p><a href="${t.appleLink[1]}">${esc(t.appleLink[0])}</a></p>` : ''}</section>`).join('\n')}
-<section><h2>${esc(t.policyContact[0])}</h2><p>${esc(t.policyContact[1])} <a href="${mail(app)}">${app.email}</a></p></section>
+<section><h2>${esc(t.policyContact[0])}</h2>${d.operator ? `<p>${esc(d.operator)}</p>` : ''}<p>${esc(t.policyContact[1])} <a href="${mail(app)}">${app.email}</a></p></section>
 </article>`;
   return { path: `${app.id}/privacy/`, title: d.title, description: d.lead, theme: app.id, app, body };
 }
