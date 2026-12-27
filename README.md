@@ -35,7 +35,7 @@ npm run preview
 - `/floatcalc/privacy/`、`/floatcalc/support/`
 - `/cleansnap/privacy/`、`/cleansnap/support/`
 
-直接指定語言時，在前面加 `/zh-hant`、`/en` 或 `/ja`（日文目前只有浮映）。
+直接指定語言時，在前面加 `/zh-hant`、`/en` 或 `/ja`（日文目前有浮映和浮點）。
 
 ## 語言怎麼決定
 

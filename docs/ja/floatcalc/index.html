@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja" data-theme="floatcalc">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>FloatCalc：画像の数字をタップして計算</title>
+<meta name="description" content="レシート、請求書、見積書を電卓と同じ画面に表示します。数字を覚えたり、入力し直したりする必要はありません。">
+<link rel="canonical" href="https://leefoundry.github.io/ja/floatcalc/">
+<link rel="alternate" hreflang="en" href="https://leefoundry.github.io/en/floatcalc/">
+<link rel="alternate" hreflang="zh-Hant" href="https://leefoundry.github.io/zh-hant/floatcalc/">
+<link rel="alternate" hreflang="ja" href="https://leefoundry.github.io/ja/floatcalc/">
+<link rel="alternate" hreflang="x-default" href="https://leefoundry.github.io/floatcalc/">
+<meta property="og:title" content="FloatCalc：画像の数字をタップして計算">
+<meta property="og:description" content="レシート、請求書、見積書を電卓と同じ画面に表示します。数字を覚えたり、入力し直したりする必要はありません。">
+<meta property="og:url" content="https://leefoundry.github.io/ja/floatcalc/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">メインコンテンツへ移動</a>
+<header class="top wrap">
+<a class="wordmark" href="/ja/">LeeFoundry</a>
+<nav><a href="/ja/#works">制作アプリ</a></nav>
+<details class="lang">
+<summary><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.4 2.3 3.3 4.8 3.3 7.5s-.9 5.2-3.3 7.5C7.6 15.2 6.7 12.7 6.7 10S7.6 4.8 10 2.5"/></svg><span class="vh">言語: </span>日本語</summary>
+<ul><li><a href="/en/floatcalc/" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="/zh-hant/floatcalc/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a></li><li><a href="/ja/floatcalc/" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></li></ul>
+</details>
+</header>
+<main id="main" tabindex="-1">
+<section class="wrap app-hero">
+<div><img class="app-icon" src="/assets/img/icon-floatcalc.png" alt="" width="256" height="256">
+<h1 class="logo"><span class="latin">FloatCalc</span></h1>
+<p class="tagline">画像の数字をタップして、そのまま計算。</p>
+<p>レシート、請求書、見積書を電卓と同じ画面に表示します。数字を覚えたり、入力し直したりする必要はありません。</p>
+<p class="row"><span class="requires">iPhone、iOS 17以降</span></p></div>
+<figure class="demo demo-calc">
+<div class="stage" role="group" aria-label="金額をタップできるレシート">
+<div class="receipt"><b>夕食のレシート</b><button type="button" data-amount="980" aria-pressed="true"><span>ラーメン</span><span class="amount">980</span><span class="badge" aria-hidden="true">1</span></button><button type="button" data-amount="420" aria-pressed="true"><span>餃子</span><span class="amount">420</span><span class="badge" aria-hidden="true">2</span></button><button type="button" data-amount="850" aria-pressed="false"><span>チャーハン</span><span class="amount">850</span><span class="badge" aria-hidden="true"></span></button><button type="button" data-amount="300" aria-pressed="false"><span>ウーロン茶</span><span class="amount">300</span><span class="badge" aria-hidden="true"></span></button></div>
+<p class="total"><span>合計</span><small aria-hidden="true">980 + 420</small><output aria-live="polite">1400</output></p>
+</div>
+<figcaption><b class="js-only">金額をタップして追加・取り消し</b>操作イメージです。実際のアプリの画面ではありません。</figcaption></figure>
+</section>
+<div class="wrap detail text-only">
+<div class="features"><section><h2>お手元の画像やファイルから</h2><p>スクリーンショット、写真、PDF、テキストファイル、クリップボードに対応しています。PDFは一度に10ページまで追加できます。</p></section><section><h2>追加した数字がひと目でわかる</h2><p>追加した数字には順番が表示されます。もう一度タップすると取り消せるので、最初から計算し直す必要はありません。</p></section><section><h2>読み取りが不確かな数字はお知らせ</h2><p>読み間違いの可能性がある数字には「?」が付き、確認や修正ができます。認識結果は正確でない場合があるため、重要な金額は必ずご確認ください。</p></section><section><h2>計算の履歴を検索・編集</h2><p>計算の手順は履歴に残ります。検索したり、数字を編集して計算し直したりできます。</p></section>
+<section class="plan"><h2>無料版とPro</h2><p>電卓と計算履歴は無料で使えます。無料版で新しく読み込めるのは、画像、PDF、テキストを合わせて1日1回です（最初の数字を追加した時点で1回と数えます）。下書きは最新の1件を保存できます。</p><p>Proは買い切りです。1日の回数制限がなくなり、下書きを20件まで保存できるほか、テーマとキーの感触の種類も増えます。</p></section></div>
+</div>
+<p class="wrap links"><a href="/ja/floatcalc/support/">サポート</a><a href="/ja/floatcalc/privacy/">プライバシーポリシー</a></p>
+</main>
+<footer class="wrap">
+<div><section><h2>FloatCalc</h2><ul><li><a href="/ja/floatcalc/" aria-current="page">概要</a></li><li><a href="/ja/floatcalc/privacy/">プライバシーポリシー</a></li><li><a href="/ja/floatcalc/support/">サポート</a></li></ul></section>
+<section><h2>LeeFoundry</h2><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/#works">制作アプリ</a></li><li><a href="/ja/website-privacy/">ウェブサイトのプライバシー</a></li></ul></section></div>
+</footer>
+</body>
+</html>
