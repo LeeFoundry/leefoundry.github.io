@@ -11,7 +11,7 @@ export default {
       name: '浮點', tagline: '點一下圖片上的數字，即可加入計算。',
       summary: '收據、帳單和報價單與計算機顯示在同一畫面，無須記憶或重新輸入數字。',
       title: '浮點 FloatCalc：點圖片上的數字來計算',
-      requires: 'iPhone 和 iPad，iOS 17 以上',
+      requires: 'iPhone，iOS 17 以上',
       demoLabel: '可以點選金額的收據', demoHint: '點一下金額，加入或移除',
       demoTitle: '晚餐收據', demoItems: [['拉麵', 380], ['餃子', 120], ['炒飯', 220], ['烏龍茶', 60]], demoTotal: '合計',
       sections: [
@@ -83,7 +83,7 @@ export default {
       name: 'FloatCalc', tagline: 'Tap a number in a picture to add it up.',
       summary: 'Your receipt, bill or quote stays on screen with the calculator below it. There’s nothing to memorize and nothing to retype.',
       title: 'FloatCalc: tap numbers in a picture to calculate',
-      requires: 'iPhone and iPad with iOS 17 or later',
+      requires: 'iPhone with iOS 17 or later',
       demoLabel: 'A receipt with amounts you can tap', demoHint: 'Tap an amount to add or remove it',
       demoTitle: 'Dinner receipt', demoItems: [['Ramen', 380], ['Dumplings', 120], ['Fried rice', 220], ['Oolong tea', 60]], demoTotal: 'Total',
       sections: [

@@ -4,9 +4,10 @@ export default {
   name: 'FloatSight',
   email: 'leefoundry2026+floatsight@gmail.com',
   appStore: '',
-  policyDate: '2026-12-26',
+  policyDate: '2026-12-27',
   logoIn: ['zh-hant'],
   'zh-hant': {
+    operator: ['LeeFoundry 是個人開發者使用的品牌名稱，並非公司。浮映由該開發者以個人身分開發與營運。', '本頁所稱「我們」即指該開發者。'],
     page: {
       name: '浮映',
       tagline: '把資料浮在畫面上，邊看邊用。',
@@ -118,6 +119,7 @@ export default {
     },
   },
   en: {
+    operator: ['LeeFoundry is the brand name of an individual developer, not a company. FloatSight is developed and operated by that individual.', '“We” on this page refers to that developer.'],
     page: {
       name: 'FloatSight',
       tagline: 'Keep what you need on top of any app.',
@@ -273,6 +275,7 @@ export default {
     },
   },
   ja: {
+    operator: ['LeeFoundryは個人開発者が使用する名称であり、会社ではありません。FloatSightは同開発者が個人として開発・運営しています。', 'このページの「当方」は同開発者を指します。'],
     page: {
       name: 'FloatSight',
       tagline: '必要な情報を、ほかのアプリの上に表示。',

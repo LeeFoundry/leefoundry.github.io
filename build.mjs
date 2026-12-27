@@ -133,6 +133,11 @@ ${x.shots.length ? `<div class="shots">${x.shots.map(([f, alt]) => `<img src="/a
 const para = (p) => Array.isArray(p) ? `<ul>${p.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(p)}</p>`;
 const crumb = (locale, app, t) => `<p class="crumb"><a href="/${locale.dir}/${app.id}/"><img src="${icon(app)}" alt="" width="256" height="256">${esc(app[locale.dir].page.name)}</a></p>`;
 
+// 營運者說明：第二句說明「我們」指誰，只放在政策頁。
+const operator = (locale, app, withWe) => {
+  const o = app[locale.dir].operator;
+  return o ? `<p>${esc(withWe ? o.join(locale.dir === 'en' ? ' ' : '') : o[0])}</p>` : '';
+};
 function privacy(locale, app) {
   const t = content[locale.dir], d = app[locale.dir].privacy;
   const sections = [...d.sections, ...t.policyCommon];
@@ -141,7 +146,7 @@ function privacy(locale, app) {
 <p class="meta">${app.policyDate ? `${esc(t.ui.updated)}: <time datetime="${app.policyDate}">${app.policyDate}</time>` : esc(t.ui.undated)}</p>
 <p class="lead">${esc(d.lead)}</p>
 ${sections.map(([h, ps], i) => `<section><h2>${esc(h)}</h2>${ps.map(para).join('')}${i === 3 ? `<p><a href="${t.appleLink[1]}">${esc(t.appleLink[0])}</a></p>` : ''}</section>`).join('\n')}
-<section><h2>${esc(t.policyContact[0])}</h2>${d.operator ? `<p>${esc(d.operator)}</p>` : ''}<p>${esc(t.policyContact[1])} <a href="${mail(app)}">${app.email}</a></p></section>
+<section><h2>${esc(t.policyContact[0])}</h2>${d.operator ? `<p>${esc(d.operator)}</p>` : ''}<p>${esc(t.policyContact[1])} <a href="${mail(app)}">${app.email}</a></p>${operator(locale, app, true)}</section>
 </article>`;
   return { path: `${app.id}/privacy/`, title: d.title, description: d.lead, theme: app.id, app, body };
 }
@@ -151,7 +156,7 @@ function support(locale, app) {
 <h1>${esc(d.title)}</h1>
 <p class="lead">${esc(t.support.lead)}</p>
 <section><h2>${esc(t.support.faqTitle)}</h2><div class="faq">${d.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace('reportaproblem.apple.com', '<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>')}</p></details>`).join('')}</div></section>
-<section><h2>${esc(t.support.contactTitle)}</h2><p>${esc(t.support.contact)}</p><p><a class="email" href="${mail(app, t.support.subject(app[locale.dir].page.name))}">${app.email}</a></p></section>
+<section><h2>${esc(t.support.contactTitle)}</h2><p>${esc(t.support.contact)}</p><p><a class="email" href="${mail(app, t.support.subject(app[locale.dir].page.name))}">${app.email}</a></p>${operator(locale, app)}</section>
 </article>`;
   return { path: `${app.id}/support/`, title: d.title, description: t.support.lead, theme: app.id, app, body };
 }
