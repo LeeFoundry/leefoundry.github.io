@@ -72,7 +72,9 @@ p, li, dd { text-wrap: pretty; }
 
 /* 首頁：字標像鑄件，淺色是凹入的鑄模，深色是澆鑄出的金屬。顏色留給作品。 */
 .hero { padding-block: clamp(4.5rem, 15vh, 10rem) clamp(4rem, 11vw, 8rem); }
-.hero h1 { font-size: min(17vw, 13rem); font-weight: 800; line-height: 1.12; letter-spacing: -.045em; margin-left: -.05em; white-space: nowrap; color: transparent; background: linear-gradient(var(--cast-a) 22%, var(--cast-b) 82%); background-clip: text; -webkit-background-clip: text; filter: drop-shadow(var(--cast-edge)); }
+.hero h1 { padding-right: .05em; font-size: min(16.7vw, 12.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -.045em; margin-left: -.05em; white-space: nowrap; color: transparent; background: linear-gradient(var(--cast-a) 22%, var(--cast-b) 82%); background-clip: text; -webkit-background-clip: text; filter: drop-shadow(var(--cast-edge)); }
+/* 字標的 L 是標誌圖檔，高度等於大寫字母。 */
+.hero h1 img { display: inline-block; height: .705em; height: 1cap; width: auto; max-width: none; margin: 0 0 0 .05em; vertical-align: baseline; }
 .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem clamp(2rem, 6vw, 5rem); margin-top: clamp(1.6rem, 4vw, 3rem); }
 .statement { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 700; line-height: 1.4; text-wrap: balance; }
 .why { color: var(--soft); font-size: 1.08rem; padding-top: .3rem; }

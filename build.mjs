@@ -87,7 +87,7 @@ const status = (app, t) => app.appStore
 function home(locale) {
   const t = content[locale.dir];
   const body = `<section class="hero wrap">
-<h1>${config.studio}</h1>
+<h1 aria-label="${config.studio}"><picture aria-hidden="true"><source srcset="/assets/img/wordmark-l-light.svg" media="(prefers-color-scheme: light)"><img src="/assets/img/wordmark-l-dark.svg" alt="" width="57" height="74"></picture><span aria-hidden="true">${config.studio.slice(1)}</span></h1>
 <div class="intro"><p class="statement">${esc(t.home.statement)}</p><p class="why">${esc(t.home.why)}</p></div>
 </section>
 <section class="wrap split beliefs"><h2>${esc(t.home.beliefsTitle)}</h2><dl>${t.home.beliefs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
