@@ -120,6 +120,7 @@ ${logo(app, locale)}
 <p class="row">${status(app, t)}<span class="requires">${esc(x.requires)}</span></p></div>
 ${demos[app.id]?.(x, t) ?? ''}
 </section>
+${x.assurance ? `<section class="wrap assurance"><div><h2>${x.assurance.title.split('\n').map((l) => `<span class="line">${l.split('|').map((w) => `<span>${esc(w.trim())}</span>${w.endsWith(' ') ? ' ' : '<wbr>'}`).join('')}</span>`).join('')}</h2><p>${esc(x.assurance.lead)}</p><a href="${base}privacy/">${esc(x.assurance.link)}</a></div><ul>${x.assurance.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></section>` : ''}
 <div class="wrap detail${x.shots.length ? '' : ' text-only'}">
 <div class="features">${x.sections.map(([h, p]) => `<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}
 <section class="plan"><h2>${esc(x.planTitle)}</h2>${x.plan.map((p) => `<p>${esc(p)}</p>`).join('')}</section></div>

@@ -160,6 +160,17 @@ p, li, dd { text-wrap: pretty; }
 .links { display: flex; flex-wrap: wrap; gap: .3rem 1.8rem; }
 .links a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* App 頁的隱私區塊 */
+.assurance { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem clamp(2rem, 6vw, 5rem); margin-block: 1rem clamp(2rem, 5vw, 3.5rem); padding: clamp(1.5rem, 4vw, 2.6rem); border: 1px solid var(--edge); border-radius: 28px; background: var(--glass); }
+.assurance h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.4; }
+/* 標題在指定的語句之間換行：title 以換行分行，以 | 標示可斷開的位置 */
+.assurance h2 .line { display: block; text-wrap: balance; }
+.assurance h2 .line span { white-space: nowrap; }
+.assurance p { margin-top: .9rem; font-weight: 600; }
+.assurance a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .7rem; }
+.assurance ul { margin: 0; padding: 0; list-style: none; color: var(--soft); font-size: .96rem; }
+.assurance li + li { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--edge); }
+
 /* 文件頁 */
 .doc { max-width: 42rem; padding-block: clamp(1.5rem, 5vw, 3.5rem); }
 .crumb a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 600; }
@@ -196,7 +207,7 @@ footer a:hover, footer a[aria-current] { color: var(--ink); text-decoration: und
 
 @media (prefers-color-scheme: light) { .logo img { filter: none; } }
 @media (max-width: 760px) {
-  .split, .intro, .app-hero, .detail { grid-template-columns: 1fr; }
+  .split, .intro, .app-hero, .detail, .assurance { grid-template-columns: 1fr; }
   .shots { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
   .shots img { border-radius: 22px; }
 }
