@@ -4,6 +4,7 @@ export default {
   name: 'FloatSight',
   email: 'leefoundry2026+floatsight@gmail.com',
   appStore: '',
+  keepPhrases: true, // 詞語不在行尾拆開，規則在 src/breaks.mjs
   policyDate: '2027-01-02',
   logoIn: ['zh-hant'],
   'zh-hant': {
@@ -31,7 +32,7 @@ export default {
         ['floatsight-reminders-zh-hant', '食譜懸浮在提醒事項上方'],
         ['floatsight-home-zh-hant', '浮映首頁，可懸浮剪貼簿、截圖、文字、照片和影片'],
         ['floatsight-quick-zh-hant', '「常用」分頁，列出旅館地址、會議 ID 等小卡'],
-        ['floatsight-vault-zh-hant', '「保險箱」分頁，列出旅行信用卡、會員編號等小卡'],
+        ['floatsight-vault-zh-hant', '「保險箱」分頁，列出旅行信用卡、護照號碼等小卡'],
       ],
       assurance: {
         title: "你存放的內容|離線保存在 iPhone，\n浮映不會上傳",
@@ -104,7 +105,7 @@ export default {
         [
           '備份、保留與刪除',
           [
-            '你存放的內容不會包含在 iCloud 或電腦備份中，更換裝置時不會自動移轉。你為內容設定的標題由 iOS 保管，是否納入備份依 iOS 的處理方式而定。App 儲存的暫存檔案，包括尚未載入的分享內容，也已設定為不納入備份。分享通知中的文字或圖片由 iOS 保管，是否納入備份依 iOS 的處理方式而定。語言、外觀等設定與評分視窗的紀錄儲存於裝置上，可能會包含在備份中。',
+            '你存放的內容不會包含在 iCloud 或電腦備份中，更換裝置時不會自動移轉。內容的標題由 iOS 保管，是否納入備份依 iOS 的處理方式而定。「常用」中的內容若未填標題，會以文字或照片中的第一行文字作為標題。App 儲存的暫存檔案，包括尚未載入的分享內容，也已設定為不納入備份。分享通知中的文字或圖片由 iOS 保管，是否納入備份依 iOS 的處理方式而定。語言、外觀等設定與評分視窗的紀錄儲存於裝置上，可能會包含在備份中。',
             '你可以隨時在 App 內刪除小卡。刪除 App 會一併刪除所有小卡，而且無法復原。加密金鑰可能仍保留於裝置的鑰匙圈，但已無可解密的小卡內容。',
             '寄送意見回饋純屬自願，不寄送不影響 App 的任何功能。對於你寄給我們的信件與其中的個人資料，你可以要求查詢或閱覽、取得複製本、補充或更正、停止蒐集、處理或利用，或刪除。請用同一個電子郵件地址來信告知。',
           ],
@@ -125,7 +126,7 @@ export default {
         ['懸浮窗遮住畫面時如何處理？', '請將懸浮窗拖移至其他角落，或滑向螢幕左右邊緣暫時收起。'],
         ["浮映會連上網路嗎？", "日常使用不需要網路。懸浮照片、文字與裝置上的影片，以及小卡、保險箱與照片文字辨識，沒有網路也能使用。以下情況需要網路：購買或回復 Pro、贊助、選取只存放於 iCloud 的照片（由 iOS 下載）、寄送意見回饋，以及開啟官網。小卡存放在 App 內，不同步到雲端；浮映沒有自有伺服器，不會上傳你的內容，也不含廣告、不追蹤。"],
         ['保險箱會在什麼時候鎖定？', '離開 App 時會自動鎖定。如要在切換到其他分頁時也鎖定，請到浮映的「設定」，將「自動鎖定」改為「離開保險箱分頁時」。'],
-        ['更換 iPhone 後，存放的內容會自動移轉嗎？', '不會。你存放的內容只存在原本的裝置，不會包含在備份中。你為內容設定的標題由 iOS 保管，是否納入備份依 iOS 的處理方式而定。換機或刪除 App 前，請先另外保存需要的內容。'],
+        ['更換 iPhone 後，存放的內容會自動移轉嗎？', '不會。你存放的內容只存在原本的裝置，不會包含在備份中。內容的標題由 iOS 保管，是否納入備份依 iOS 的處理方式而定。「常用」中的內容若未填標題，會以文字或照片中的第一行文字作為標題。換機或刪除 App 前，請先另外保存需要的內容。'],
         ['如何回復已購買的 Pro？', '使用購買時的 Apple 帳號登入 App Store，再到浮映的「設定」點一下「回復購買項目」。購買與回復均需要網路連線。'],
         ['如何申請退款？', '退款由 Apple 處理，請到 reportaproblem.apple.com 提出申請。'],
       ],
@@ -171,7 +172,7 @@ export default {
         ['floatsight-reminders-en', 'A recipe floating above Reminders'],
         ['floatsight-home-en', 'FloatSight home screen, with options to float the clipboard, a screenshot, text, photos and videos'],
         ['floatsight-quick-en', 'The Quick tab, with cards such as a hotel address and a meeting ID'],
-        ['floatsight-vault-en', 'The Vault tab, with cards such as a travel card and a member number'],
+        ['floatsight-vault-en', 'The Vault tab, with cards such as a travel card and a passport number'],
       ],
       assurance: {
         title: "What you save |is stored offline |on your iPhone, \nand FloatSight |doesn’t upload it",
@@ -190,7 +191,7 @@ export default {
     },
     privacy: {
       title: 'FloatSight Privacy Policy',
-      lead: 'FloatSight has no servers of its own, collects no usage data, and never uploads your content. Your cards are stored only on your device, and the app does not send us your photos.',
+      lead: 'FloatSight has no servers of its own, collects no usage data, and doesn’t upload your content. Your cards are stored only on your device, and the app does not send us your photos.',
       sections: [
         [
           'Information we collect',
@@ -246,7 +247,7 @@ export default {
         [
           'Backups, retention and deletion',
           [
-            'The content you save is not included in iCloud or computer backups, and does not move to a new device automatically. The titles you give your content are held by iOS, which determines whether they are backed up. Temporary files saved by the app, including shared content that has not been loaded, are also set to be excluded from backups. Text or images in the sharing notification are held by iOS, which determines whether they are backed up. Settings such as language and appearance, and the records for the rating prompt, are stored on your device and may be included in backups.',
+            'The content you save is not included in iCloud or computer backups, and does not move to a new device automatically. Titles are held by iOS, which determines whether they are backed up. If you don’t add a title to an item in Quick, the first line of its text, or of the text in its photo, becomes the title. Temporary files saved by the app, including shared content that has not been loaded, are also set to be excluded from backups. Text or images in the sharing notification are held by iOS, which determines whether they are backed up. Settings such as language and appearance, and the records for the rating prompt, are stored on your device and may be included in backups.',
             'You can delete cards in the app at any time. Deleting the app deletes all of its cards, and this cannot be undone. The encryption key may remain in the device’s keychain, but there is no card content left for it to open.',
             'Sending feedback is voluntary, and not sending it does not affect any feature of the app. For the emails you send us and the personal information in them, you can ask us to let you review them, give you a copy, supplement or correct them, stop collecting, processing or using them, or delete them. Write to us from the same address.',
           ],
@@ -290,7 +291,7 @@ export default {
         ],
         [
           'Will my saved content move to a new iPhone?',
-          'No. The content you save exists only on the original device and is not included in backups. The titles you give your content are held by iOS, which determines whether they are backed up. Save anything you need elsewhere before changing phones or deleting the app.',
+          'No. The content you save exists only on the original device and is not included in backups. Titles are held by iOS, which determines whether they are backed up. If you don’t add a title to an item in Quick, the first line of its text, or of the text in its photo, becomes the title. Save anything you need elsewhere before changing phones or deleting the app.',
         ],
         [
           'I already bought Pro. How do I restore it?',
@@ -325,13 +326,13 @@ export default {
         ['floatsight-reminders-ja', 'リマインダーの上にレシピがフロート表示されている画面'],
         ['floatsight-home-ja', 'FloatSightのホーム画面。クリップボード、スクリーンショット、テキスト、写真、ビデオをフロート表示できます'],
         ['floatsight-quick-ja', '「よく使う」タブ。ホテルの住所やミーティングIDなどのカードが並んでいます'],
-        ['floatsight-vault-ja', '「保管庫」タブ。旅行用カードや会員番号などのカードが並んでいます'],
+        ['floatsight-vault-ja', '「保管庫」タブ。旅行用カードやパスポート番号などのカードが並んでいます'],
       ],
       assurance: {
         title: "保存した内容は|iPhoneに|オフラインで保存。\nFloatSightは|アップロードしません",
         lead: "大切な情報は保管庫に入れて暗号化。Face IDまたはiPhoneのパスコードでロックを解除します",
         items: [
-          "カードはApp内に保存され、クラウドには同期されません。FloatSightは独自のサーバーを持たず、内容をアップロードしません",
+          "カードはアプリ内に保存され、クラウドには同期されません。FloatSightは独自のサーバーを持たず、内容をアップロードしません",
           "インターネット接続がなくても、写真・テキスト・デバイス上のビデオのフロート表示、カード、保管庫、写真内のテキスト認識を利用できます",
           "保管庫の内容はAES-256で暗号化され、鍵はこのiPhoneの中だけに保存されます。「よく使う」のカードは保管庫の外にあり、この暗号化の対象ではありません",
           "保管庫のカードのタイトルは、ロック解除前でもホーム画面のメニューやシステムの検索に表示されることがあります。テキストと写真は表示されません",
@@ -400,7 +401,7 @@ export default {
         [
           'バックアップ、保持、削除',
           [
-            '保存した内容は、iCloudやコンピュータのバックアップには含まれず、新しいデバイスに自動的に移行されることもありません。内容に付けたタイトルはiOSが管理しており、バックアップに含まれるかどうかはiOSの処理によって決まります。読み込み前の共有内容を含め、アプリが保存する一時ファイルも、バックアップの対象から除外するよう設定されています。共有時の通知に含まれるテキストや画像はiOSが管理しており、バックアップに含まれるかどうかはiOSの処理によって決まります。言語や外観などの設定と、評価画面に関する記録はデバイスに保存され、バックアップに含まれることがあります。',
+            '保存した内容は、iCloudやコンピュータのバックアップには含まれず、新しいデバイスに自動的に移行されることもありません。タイトルはiOSが管理しており、バックアップに含まれるかどうかはiOSの処理によって決まります。「よく使う」の内容にタイトルを付けなかった場合は、テキストまたは写真内のテキストの最初の1行がタイトルになります。読み込み前の共有内容を含め、アプリが保存する一時ファイルも、バックアップの対象から除外するよう設定されています。共有時の通知に含まれるテキストや画像はiOSが管理しており、バックアップに含まれるかどうかはiOSの処理によって決まります。言語や外観などの設定と、評価画面に関する記録はデバイスに保存され、バックアップに含まれることがあります。',
             'カードはいつでもアプリ内で削除できます。アプリを削除するとすべてのカードも削除され、元に戻すことはできません。暗号化キーはデバイスのキーチェーンに残ることがありますが、そのキーで復号できるカードの内容は残っていません。',
             'フィードバックの送信は任意です。送信しなくても、アプリの機能には一切影響しません。お送りいただいたメールとそこに含まれる個人情報について、照会や閲覧（開示）、写しの提供、訂正や追加、収集・処理・利用の停止、削除を求めることができます。同じメールアドレスからご連絡ください。',
           ],
@@ -422,9 +423,9 @@ export default {
         ['コントロールセンターに追加するには？', 'iOS 18以降が必要です。コントロールセンターを開き、左上の「+」をタップして「コントロールを追加」をタップします。「FloatSight」を検索し、「クリップボードをフロート」を選んでください。'],
         ['フロートウインドウを移動、サイズ変更、または閉じるには？', 'ドラッグで移動、ピンチでサイズを変更できます。ページを切り替えるには、ウインドウをタップしてから、巻き戻しまたは早送りボタンをタップします。閉じるには、ウインドウをタップしてから、閉じるボタンをタップします。'],
         ['フロートウインドウが画面の邪魔になる場合は？', '別の隅にドラッグするか、画面の左右の端にスワイプすると一時的に隠せます。'],
-        ["FloatSightはインターネットに接続しますか？", "ふだんの利用に接続は必要ありません。写真・テキスト・デバイス上のビデオのフロート表示、カード、保管庫、写真内のテキスト認識は、オフラインでも使えます。接続が必要になるのは、Proの購入や復元、チップによる支援、iCloudにのみ保存されている写真の選択（iOSがダウンロードします）、フィードバックの送信、公式サイトの表示のときです。カードはApp内に保存され、クラウドには同期されません。FloatSightは独自のサーバーを持たず、内容をアップロードしません。広告やトラッキングもありません。"],
+        ["FloatSightはインターネットに接続しますか？", "ふだんの利用に接続は必要ありません。写真・テキスト・デバイス上のビデオのフロート表示、カード、保管庫、写真内のテキスト認識は、オフラインでも使えます。接続が必要になるのは、Proの購入や復元、チップによる支援、iCloudにのみ保存されている写真の選択（iOSがダウンロードします）、フィードバックの送信、公式サイトの表示のときです。カードはアプリ内に保存され、クラウドには同期されません。FloatSightは独自のサーバーを持たず、内容をアップロードしません。広告やトラッキングもありません。"],
         ['保管庫はいつロックされますか？', 'アプリを離れると自動的にロックされます。ほかのタブに切り替えたときにもロックするには、FloatSightの「設定」で「自動ロック」を「保管庫タブを離れたとき」に変更してください。'],
-        ['iPhoneを買い替えると、保存した内容は自動的に移行されますか？', 'いいえ。保存した内容は元のデバイスにのみ保存され、バックアップには含まれません。内容に付けたタイトルはiOSが管理しており、バックアップに含まれるかどうかはiOSの処理によって決まります。機種変更やアプリの削除の前に、必要な内容を別の場所に保存してください。'],
+        ['iPhoneを買い替えると、保存した内容は自動的に移行されますか？', 'いいえ。保存した内容は元のデバイスにのみ保存され、バックアップには含まれません。タイトルはiOSが管理しており、バックアップに含まれるかどうかはiOSの処理によって決まります。「よく使う」の内容にタイトルを付けなかった場合は、テキストまたは写真内のテキストの最初の1行がタイトルになります。機種変更やアプリの削除の前に、必要な内容を別の場所に保存してください。'],
         ['購入済みのProを復元するには？', '購入時のApple AccountでApp Storeにサインインし、FloatSightの「設定」で「購入を復元」をタップしてください。購入と復元にはインターネット接続が必要です。'],
         ['返金を申請するには？', '返金はAppleが対応します。reportaproblem.apple.com から申請してください。'],
       ],

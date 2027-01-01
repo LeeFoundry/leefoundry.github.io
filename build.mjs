@@ -3,6 +3,7 @@ import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import config from './src/config.mjs';
+import { keepPhrases } from './src/breaks.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'docs');
@@ -31,7 +32,7 @@ function page({ locale, path, title, description, theme = 'studio', app, body })
   const t = content[locale.dir];
   const url = (dir, p = path) => `/${dir}/${p}`;
   const link = (p, label) => `<a href="${url(locale.dir, p)}"${p === path ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="${locale.tag}" data-theme="${theme}">
 <head>
 <meta charset="utf-8">
@@ -73,6 +74,9 @@ ${body}
 </body>
 </html>
 `;
+  if (!app?.keepPhrases) return html;
+  const at = html.indexOf('<main');
+  return html.slice(0, at) + keepPhrases(html.slice(at), locale.dir);
 }
 
 const logo = (app, locale) => app.logoIn?.includes(locale.dir)

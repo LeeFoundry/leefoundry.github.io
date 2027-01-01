@@ -47,6 +47,10 @@ main:focus { outline: none; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2 { line-height: 1.25; text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
+/* 不拆開的詞語，由 src/breaks.mjs 產生 */
+.nb { white-space: nowrap; }
+.ph { display: inline-block; max-width: 100%; }
+a span, a .ph { text-decoration: inherit; }
 :lang(zh) .tagline, :lang(zh) .statement, :lang(ja) .tagline { word-break: keep-all; overflow-wrap: anywhere; }
 :lang(ja) .statement { word-break: auto-phrase; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -203,6 +207,8 @@ footer section:only-child ul { display: flex; flex-wrap: wrap; column-gap: 1.8re
 footer h2 { font-size: .92rem; }
 footer ul { list-style: none; padding: 0; }
 footer a { color: var(--soft); text-decoration: none; }
+[data-theme="floatsight"]:lang(ja) .doc h1 { font-size: min(clamp(1.9rem, 5vw, 2.7rem), 8.4vw); }
+@media (max-width: 360px) { [data-theme="floatsight"]:lang(ja) footer > div { grid-template-columns: max-content 1fr; gap: 1rem; } }
 footer a:hover, footer a[aria-current] { color: var(--ink); text-decoration: underline; }
 
 @media (prefers-color-scheme: light) { .logo img { filter: none; } }
